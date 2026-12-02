@@ -1,5 +1,6 @@
 package com.algaworks.algashop.billing.infrastructure.listener;
 
+import com.algaworks.algashop.billing.application.invoice.event.InvoiceCanceledIntegrationEvent;
 import com.algaworks.algashop.billing.application.invoice.event.InvoiceIntegrationEventPublisher;
 import com.algaworks.algashop.billing.application.invoice.event.InvoiceIssuedIntegrationEvent;
 import com.algaworks.algashop.billing.application.invoice.event.InvoicePaidIntegrationEvent;
@@ -9,7 +10,6 @@ import com.algaworks.algashop.billing.domain.model.invoice.InvoiceIssuedEvent;
 import com.algaworks.algashop.billing.domain.model.invoice.InvoicePaidEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionalEventListener;
 
@@ -26,9 +26,9 @@ public class InvoiceEventListener {
         invoiceIntegrationEventPublisher.send(mapper.convert(event, InvoiceIssuedIntegrationEvent.class));
     }
 
-    @EventListener
+    @TransactionalEventListener
     public void listen(InvoiceCanceledEvent event) {
-        log.info("Invoice canceled: {}", event.getInvoiceId());
+        invoiceIntegrationEventPublisher.send(mapper.convert(event, InvoiceCanceledIntegrationEvent.class));
     }
 
     @TransactionalEventListener
