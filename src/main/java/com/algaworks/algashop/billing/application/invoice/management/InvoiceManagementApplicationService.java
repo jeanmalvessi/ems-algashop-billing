@@ -7,6 +7,7 @@ import com.algaworks.algashop.billing.domain.model.invoice.payment.Payment;
 import com.algaworks.algashop.billing.domain.model.invoice.payment.PaymentGatewayService;
 import com.algaworks.algashop.billing.domain.model.invoice.payment.PaymentRequest;
 import com.algaworks.algashop.billing.domain.model.invoice.payment.PaymentStatus;
+import jakarta.validation.constraints.NotBlank;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -122,5 +123,15 @@ public class InvoiceManagementApplicationService {
         if (!creditCardRepository.existsByIdAndCustomerId(creditCardId, customerId)) {
             throw new CreditCardNotFoundException(String.format("Credit card %s not found", creditCardId));
         }
+    }
+
+    @Transactional
+    public void refundByOrderId(@NotBlank String orderId) {
+        Invoice invoice = invoiceRepository.findByOrderId(orderId).orElseThrow(InvoiceNotFoundException::new);
+
+        paymentGatewayService.refund(invoice.getPaymentSettings().getGatewayCode());
+
+        invoice.updatePaymentStatus(PaymentStatus.REFUNDED);
+        invoiceRepository.saveAndFlush(invoice);
     }
 }
