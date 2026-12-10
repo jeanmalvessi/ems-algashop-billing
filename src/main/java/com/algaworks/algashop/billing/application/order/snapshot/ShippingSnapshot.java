@@ -7,6 +7,7 @@ import jakarta.validation.constraints.PositiveOrZero;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+@Deprecated
 public record ShippingSnapshot(
         @NotNull @PositiveOrZero BigDecimal cost,
         @NotNull LocalDate expectedDate,

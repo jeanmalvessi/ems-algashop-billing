@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+@Deprecated
 public record BillingSnapshot(
         @NotBlank String firstName,
         @NotBlank String lastName,

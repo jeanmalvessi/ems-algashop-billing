@@ -12,21 +12,21 @@ import org.springframework.validation.annotation.Validated;
 @ConfigurationProperties("algashop.messaging.kafka")
 public class AlgaShopMessagingKafkaProperties {
 
-    @NotBlank
+    @Deprecated
     private String orderEventTopicName;
 
     @NotBlank
     private String invoiceEventTopicName;
 
-    @NotBlank
+    @Deprecated
     private String orderEventsConsumerGroup;
 
     @NotBlank
     private String invoiceEventsConsumerGroup;
 
-    @NotBlank
+    @Deprecated
     private String stockEventTopicName;
 
-    @NotBlank
+    @Deprecated
     private String stockEventsConsumerGroup;
 }

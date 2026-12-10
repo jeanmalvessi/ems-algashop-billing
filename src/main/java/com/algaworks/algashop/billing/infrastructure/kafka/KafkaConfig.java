@@ -38,20 +38,20 @@ public class KafkaConfig {
                 .build();
     }
 
-    @Bean
+    /*@Bean
     public NewTopic orderEventsDlt(AlgaShopMessagingKafkaProperties properties) {
         return deadLetterTopic(properties.getOrderEventTopicName());
-    }
+    }*/
 
     @Bean
     public NewTopic invoiceEventsDlt(AlgaShopMessagingKafkaProperties properties) {
         return deadLetterTopic(properties.getInvoiceEventTopicName());
     }
 
-    @Bean
+    /*@Bean
     public NewTopic stockEventsDlt(AlgaShopMessagingKafkaProperties properties) {
         return deadLetterTopic(properties.getStockEventTopicName());
-    }
+    }*/
 
     private NewTopic deadLetterTopic(String sourceTopic) {
         return TopicBuilder.name(DLT_PREFIX + sourceTopic)

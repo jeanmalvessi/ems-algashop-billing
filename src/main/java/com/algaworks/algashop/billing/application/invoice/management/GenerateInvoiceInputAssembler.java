@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Component
+@Deprecated
 public class GenerateInvoiceInputAssembler {
 
     private static final String SHIPPING_LINE_ITEM_NAME = "Shipping";
