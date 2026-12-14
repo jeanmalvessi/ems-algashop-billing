@@ -78,6 +78,8 @@ algashop:
       #order-events-consumer-group: billing.order-events
       invoice-events-consumer-group: billing.invoice-events
       #stock-events-consumer-group: billing.stock-events
+      invoice-commands-topic-name: billing.invoice.commands
+      invoice-commands-consumer-group: billing.invoice.commands
 eureka:
   client:
     serviceUrl:
