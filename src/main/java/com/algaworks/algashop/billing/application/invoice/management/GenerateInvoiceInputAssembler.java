@@ -1,5 +1,6 @@
 package com.algaworks.algashop.billing.application.invoice.management;
 
+import com.algaworks.algashop.billing.application.invoice.command.IssueInvoiceIntegrationCommand;
 import com.algaworks.algashop.billing.application.order.event.OrderPlacedIntegrationEvent;
 import com.algaworks.algashop.billing.application.order.snapshot.AddressSnapshot;
 import com.algaworks.algashop.billing.application.order.snapshot.BillingSnapshot;
@@ -13,11 +14,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Component
-@Deprecated
 public class GenerateInvoiceInputAssembler {
 
     private static final String SHIPPING_LINE_ITEM_NAME = "Shipping";
 
+    @Deprecated
     public GenerateInvoiceInput toGenerateInvoiceInput(OrderPlacedIntegrationEvent event) {
         PaymentSettingsInput paymentSettings = toPaymentSettings(event.getPayment());
         List<LineItemInput> lineItems = toLineItems(event);
@@ -31,6 +32,19 @@ public class GenerateInvoiceInputAssembler {
                 .build();
     }
 
+    public GenerateInvoiceInput toGenerateInvoiceInput(IssueInvoiceIntegrationCommand command) {
+        PaymentSettingsInput paymentSettings = toPaymentSettings(command.getPayment());
+        List<LineItemInput> lineItems = toLineItems(command);
+
+        return GenerateInvoiceInput.builder()
+                .orderId(command.getOrderId())
+                .customerId(command.getCustomerId())
+                .paymentSettings(paymentSettings)
+                .payer(toPayer(command.getBilling()))
+                .items(lineItems)
+                .build();
+    }
+
     private PaymentSettingsInput toPaymentSettings(PaymentSnapshot payment) {
         PaymentMethod method = PaymentMethod.valueOf(payment.method());
         return PaymentSettingsInput.builder()
@@ -39,6 +53,7 @@ public class GenerateInvoiceInputAssembler {
                 .build();
     }
 
+    @Deprecated
     private List<LineItemInput> toLineItems(OrderPlacedIntegrationEvent event) {
         List<LineItemInput> lineItems = new ArrayList<>(event.getItems().size() + 1);
         event.getItems().stream()
@@ -49,6 +64,22 @@ public class GenerateInvoiceInputAssembler {
             lineItems.add(LineItemInput.builder()
                     .name(SHIPPING_LINE_ITEM_NAME)
                     .amount(event.getShipping().cost())
+                    .build());
+        }
+
+        return lineItems;
+    }
+
+    private List<LineItemInput> toLineItems(IssueInvoiceIntegrationCommand command) {
+        List<LineItemInput> lineItems = new ArrayList<>(command.getItems().size() + 1);
+        command.getItems().stream()
+                .map(this::toLineItem)
+                .forEach(lineItems::add);
+
+        if (command.getShipping().cost().compareTo(BigDecimal.ZERO) > 0) {
+            lineItems.add(LineItemInput.builder()
+                    .name(SHIPPING_LINE_ITEM_NAME)
+                    .amount(command.getShipping().cost())
                     .build());
         }
 

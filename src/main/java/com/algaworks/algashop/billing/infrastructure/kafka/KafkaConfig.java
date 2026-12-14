@@ -57,6 +57,11 @@ public class KafkaConfig {
         return deadLetterTopic(properties.getInvoiceEventTopicName());
     }
 
+    @Bean
+    public NewTopic invoiceCommandsDlt(AlgaShopMessagingKafkaProperties properties) {
+        return deadLetterTopic(properties.getInvoiceCommandsTopicName());
+    }
+
     /*@Bean
     public NewTopic stockEventsDlt(AlgaShopMessagingKafkaProperties properties) {
         return deadLetterTopic(properties.getStockEventTopicName());
