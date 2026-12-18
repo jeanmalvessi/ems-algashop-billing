@@ -36,7 +36,8 @@ spring:
         Billing.InvoiceCanceledIntegrationEvent:com.algaworks.algashop.billing.application.invoice.event.InvoiceCanceledIntegrationEvent,
         Billing.IssueInvoiceIntegrationCommand:com.algaworks.algashop.billing.application.invoice.command.IssueInvoiceIntegrationCommand,
         Billing.InvoiceCanceledIntegrationReply:com.algaworks.algashop.billing.application.invoice.reply.InvoiceCanceledIntegrationReply,
-        Billing.InvoicePaidIntegrationReply:com.algaworks.algashop.billing.application.invoice.reply.InvoicePaidIntegrationReply
+        Billing.InvoicePaidIntegrationReply:com.algaworks.algashop.billing.application.invoice.reply.InvoicePaidIntegrationReply,
+        Billing.CancelInvoiceIntegrationCommand:com.algaworks.algashop.billing.application.invoice.reply.CancelInvoiceIntegrationCommand
         #ProductCatalog.StockReservationRejectedIntegrationEvent:com.algaworks.algashop.billing.application.stock.event.StockReservationRejectedIntegrationEvent
     admin:
       fail-fast: true
